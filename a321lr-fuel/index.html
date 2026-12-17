@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#465d6b" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#1d2930" media="(prefers-color-scheme:dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="A321 Fuel">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<title>A321LR fuel loader</title>
+<style>
+@font-face{font-family:"B612";font-weight:400;font-display:swap;src:url(b612-400.woff2) format("woff2")}
+@font-face{font-family:"B612";font-weight:700;font-display:swap;src:url(b612-700.woff2) format("woff2")}
+@font-face{font-family:"B612 Mono";font-weight:400;font-display:swap;src:url(b612-mono-400.woff2) format("woff2")}
+@font-face{font-family:"B612 Mono";font-weight:700;font-display:swap;src:url(b612-mono-700.woff2) format("woff2")}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);background:var(--bg)}body{margin:0;-webkit-text-size-adjust:100%}button{touch-action:manipulation}
+:root{color-scheme:dark;--bg:#465d6b;--panel:#374b57;--line:#8ba0ac;--ink:#fff;--soft:#dde7ec;--screen:#080c10;--cyan:#4fe3ff;--green:#5cf08a;--amber:#ffb84d;--fuel:#1277b5}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1d2930;--panel:#141d23;--line:#566a76}}
+:root[data-theme=dark]{--bg:#1d2930;--panel:#141d23;--line:#566a76}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 B612,Verdana,sans-serif;overflow-x:clip;padding-block:24px 40px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+main{max-width:1120px;margin:auto}
+h1{font-size:clamp(28px,5vw,38px);line-height:1.05;margin:0 0 18px}
+h2{font-size:19px;line-height:1.25;margin:0 0 4px}
+p{margin:0}.soft{color:var(--soft);font-size:14px}
+form{display:grid;grid-template-columns:1.4fr 1fr 1fr auto;gap:12px;align-items:end;margin-bottom:8px}
+label{display:block;font-size:14px;margin-bottom:4px}
+input{width:100%;height:52px;background:var(--screen);color:var(--cyan);border:2px solid var(--line);border-radius:6px;padding:0 12px;font:700 22px "B612 Mono",monospace}
+button{height:52px;padding:0 18px;background:var(--panel);color:var(--ink);border:2px solid var(--line);border-radius:6px;font:700 16px B612,Verdana,sans-serif;cursor:pointer}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+#msg{min-height:24px;margin-bottom:14px;font-size:15px}#msg.warn{color:#ffd797;font-weight:700}
+.cols{display:grid;grid-template-columns:1.15fr 1fr;gap:20px}
+section{background:var(--panel);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:14px}
+#tanks{position:relative;flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;background:var(--screen);border-radius:6px;padding:14px;overflow:hidden}
+#tanks svg{position:absolute;inset:0;width:100%;height:100%}
+.tank{position:relative;min-height:112px;border:2px solid #6f8794;border-radius:6px;background:#131c23;overflow:hidden;display:flex;flex-direction:column;justify-content:center;text-align:center;line-height:1.3}
+.tank i{position:absolute;inset:auto 0 0;background:var(--fuel);transition:height .3s}
+.tank>*:not(i){position:relative}.tank span{font-size:13px}.tank b{font:700 clamp(20px,3vw,27px)/1.25 "B612 Mono",monospace}
+.tank.off b{color:#aebbc3}
+.mid{align-self:center;text-align:center;font-size:14px;position:relative}.mid b{display:block;font:700 18px "B612 Mono",monospace;color:var(--green)}
+.x{grid-column:2}
+#mcdu{background:var(--screen);border-radius:6px;padding:16px;font-family:"B612 Mono",monospace;flex:1}
+#mcdu h3{font-size:16px;text-align:center;margin:0 0 12px;font-weight:400}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0}
+.row small{font-size:14px;display:block}.row strong{display:block;font-size:clamp(23px,4vw,30px);line-height:1.2;color:var(--cyan)}
+.row.g strong{color:var(--green);font-size:22px}
+kbd{font:700 14px B612,Verdana,sans-serif;background:#2b3a44;border:1px solid #7b929f;border-radius:5px;padding:7px 10px;white-space:nowrap}
+.check{margin-top:20px;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 24px}
+.check strong{font:700 clamp(28px,5vw,38px)/1.1 "B612 Mono",monospace;color:var(--green)}.check p{flex:1 1 300px}
+@media(max-width:760px){.cols{grid-template-columns:1fr}form{grid-template-columns:1fr 1fr}form>:first-child{grid-column:1/-1}form button{grid-column:1/-1;height:44px}section{padding:14px}#tanks{gap:8px;padding:10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>A321LR fuel loader</h1>
+<form id="f" autocomplete="off">
+<div><label for="fuel">Fuel from SimBrief (kg)</label><input id="fuel" inputmode="decimal"></div>
+<div><label for="zfw">ZFW (kg)</label><input id="zfw" inputmode="decimal"></div>
+<div><label for="cg">ZFWCG (%)</label><input id="cg" inputmode="decimal"></div>
+<button type="button" id="clear">New flight</button>
+</form>
+<p id="msg" role="status"></p>
+<div class="cols">
+<section><div><h2>Sim EFB: Mass and balance, Fuel</h2><p class="soft">Type these in, then press LOAD AIRCRAFT.</p></div><div id="tanks"></div></section>
+<section><div><h2>MCDU: INIT fuel prediction</h2><p class="soft">Type the value, then press the key beside it.</p></div>
+<div id="mcdu"><h3>INIT FUEL PREDICTION</h3>
+<div class="row"><div><small>ZFW/ZFWCG</small><strong id="oz"></strong></div><kbd>Right key 1</kbd></div>
+<div class="row"><div><small>BLOCK</small><strong id="ob"></strong></div><kbd>Right key 2</kbd></div>
+<div class="row g"><div><small>TOW should show about</small><strong id="ot"></strong></div></div>
+</div><p class="soft">TOW assumes 0.2 t of taxi fuel. EXTRA must not be negative.</p></section>
+</div>
+<section class="check"><div><h2>Live Gross Weight</h2><strong id="og"></strong></div><p>Check this on the aircraft EFB after loading. A few kg of difference is fine. If it is about 13,200 kg above your ZFW, the fuel is still at the default 50%.</p></section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),ids=['fuel','zfw','cg'],KEY='a321lr-fuel';
+const KG=26443/8700,MAIN=6176,EXT=6583,CTR=2504,MAX=26443;
+const num=s=>{s=s.trim().replace(/\s/g,'').replace(',','.');return /^\d+(\.\d+)?$/.test(s)?+s:NaN};
+const kg=s=>{const n=num(s);return Math.round(n<100?n*1000:n)};
+const fmt=n=>n.toLocaleString('en-US');
+const t=n=>(Math.round(n/100)/10).toFixed(1);
+const split=f=>{
+  const m=Math.min(f,MAIN*2),l=Math.ceil(m/2),e=Math.min(f-m,EXT),c=f-m-e,a=Math.ceil(c/3),b=Math.ceil((c-a)/2);
+  return{l,r:m-l,e,c1:a,c2:b,c3:c-a-b};
+};
+const tank=(n,v,max,c='')=>`<div class="tank ${c} ${v?'':'off'}"><i style="height:${Math.min(100,(v||0)/max*100)}%"></i><span>${n}</span><b>${v==null?'–':fmt(v)}</b><span>${v==null?'kg':'kg · '+fmt(Math.round(v/KG))+' gal'}</span></div>`;
+const plane='<svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#1e2b34" d="M300-60c30 0 38 40 38 80v60l300 130v50L338 205v140l90 60v30H172v-30l90-60V205L-38 260v-50L262 80V20c0-40 8-80 38-80z"/></svg>';
+const draw=()=>{
+  const f=kg($('fuel').value),z=kg($('zfw').value),c=num($('cg').value);
+  const ok=f>0&&f<=MAX,zo=z>0,s=ok?split(f):{};
+  $('tanks').innerHTML=plane+tank('Left main',s.l,MAIN)+`<div class="mid">Total<b>${ok?fmt(f)+' kg':'–'}</b>${ok?fmt(Math.round(f/KG))+' gal':''}</div>`+tank('Right main',s.r,MAIN)+tank('Center 1',s.c1,CTR)+tank('Center 2',s.c2,CTR)+tank('Center 3',s.c3,CTR)+tank('External 1',s.e,EXT,'x');
+  $('ob').textContent=ok?t(f):'–';
+  $('oz').textContent=zo&&c>0?t(z)+'/'+c.toFixed(1):'–';
+  $('ot').textContent=ok&&zo?t(z+f-200):'–';
+  $('og').textContent=ok&&zo?fmt(z+f)+' kg':'–';
+  let m='',w=true;
+  if($('fuel').value.trim()&&!ok)m=f>MAX?`Too much fuel: the A321LR holds ${fmt(MAX)} kg.`:'Enter the fuel as a number, such as 6724.';
+  else if(ok&&zo&&z+f>93900)m=`Too heavy: ${fmt(z+f)} kg is above the EFB maximum of 93,900 kg.`;
+  else{w=false;m=!ok?'Enter the fuel from your SimBrief plan.':!zo||!(c>0)?'Add ZFW and ZFWCG from the aircraft EFB payload page to get the MCDU line.':'Use the ZFW and ZFWCG shown on the aircraft EFB payload page.'}
+  $('msg').textContent=m;$('msg').className=w?'warn':'';
+};
+let v=['','',''];
+try{v=JSON.parse(localStorage.getItem(KEY))||v}catch{}
+ids.forEach((i,n)=>{$(i).value=v[n]??''});
+const save=()=>{draw();try{localStorage.setItem(KEY,JSON.stringify(ids.map(i=>$(i).value)))}catch{}};
+$('f').addEventListener('input',save);
+$('f').addEventListener('submit',e=>{e.preventDefault();document.activeElement.blur()});
+$('clear').addEventListener('click',()=>{ids.forEach(i=>{$(i).value=''});save();$('fuel').focus()});
+draw();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
