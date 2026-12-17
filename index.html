@@ -1,14 +1,5 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0c1117">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" href="icon-512.png">
-<style>html{padding-block:env(safe-area-inset-top,0px) env(safe-area-inset-bottom,0px)}body{margin:0}</style>
 <title>Bee Airlines EFB</title>
+<meta name="claude:search" content="An iPad electronic flight bag for flight simulator pilots flying the A321LR and A350-900. It has a quick departure and arrival briefing, Airbus checklists, airport ground charts, live METAR weather, handwritten ATC notes and a notebook for Apple Pencil. Dark cockpit-style interface with honey-yellow accents.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -338,10 +329,35 @@ main{overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding-
   .route .ap b{font-size:30px}
   .ce{grid-template-columns:1fr 1fr}
 }
+/* quick briefing */
+.bbar{position:sticky;top:-20px;box-shadow:0 -20px 0 var(--bg),0 10px 24px rgba(0,0,0,.35);z-index:5;flex-direction:row;flex-wrap:wrap;align-items:center;gap:12px;padding:12px 14px}
+.bprog{flex:1;min-width:160px;display:flex;flex-direction:column;gap:6px}
+.bprog i{display:block;height:8px;border-radius:4px;background:var(--panel-2);overflow:hidden}.bprog i b{display:block;height:100%;background:var(--green);transition:width .2s}
+.bprog span{font-family:var(--f-display);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:14px;color:var(--muted)}
+.bstamp{font-family:var(--f-mono);color:var(--green);font-size:15px}
+.bcard.ok{border-color:var(--green);box-shadow:inset 4px 0 0 var(--green)}
+.bok{height:42px;padding:0 14px;border-radius:11px;border:1px solid var(--line-2);background:var(--panel-2);font-family:var(--f-display);font-weight:700;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:inline-flex;align-items:center;gap:6px}
+.bok svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.6}
+.bok[aria-pressed="true"]{border-color:var(--green);color:var(--green);background:var(--green-soft)}
+.bkv{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.bkv>div{background:var(--panel-2);border:1px solid var(--line);border-radius:11px;padding:9px 12px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.bkv b{font-family:var(--f-mono);font-size:20px;font-weight:600;overflow-wrap:anywhere}.bkv small{font-size:12px;color:var(--dim)}
+.bkv .warn b{color:var(--amber)}.bkv .bad b{color:var(--red)}.bkv .good b{color:var(--green)}
+.bwarn{display:flex;flex-direction:column;gap:8px}
+.bwarn div{display:flex;gap:10px;align-items:baseline;padding:10px 12px;border-radius:11px;background:rgba(255,174,66,.10);border:1px solid rgba(255,174,66,.35);font-size:16px}
+.bwarn div.bad{background:var(--red-soft);border-color:var(--red)}
+.bwarn div b{font-family:var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--amber);flex:none}.bwarn div.bad b{color:var(--red)}
+.bwarn .none{background:var(--green-soft);border-color:var(--green)}.bwarn .none b{color:var(--green)}
+.tchips{display:flex;flex-wrap:wrap;gap:8px}
+.tchip{height:44px;padding:0 15px;border-radius:22px;border:1px solid var(--line-2);background:var(--panel-2);font-family:var(--f-display);font-weight:600;font-size:16px;letter-spacing:.03em;color:var(--muted)}
+.tchip[aria-pressed="true"]{border-color:var(--amber);color:var(--amber);background:rgba(255,174,66,.12)}
+.bscript{display:flex;flex-direction:column;gap:12px;font-size:19px;line-height:1.5}
+.bscript p{margin:0}.bscript p b{font-family:var(--f-display);font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--honey);display:block}
+.bscript .gap{color:var(--amber);font-family:var(--f-mono)}
+.bstd{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:16px;line-height:1.45}.bstd li::marker{color:var(--honey)}
+.bstd b{color:var(--fg)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
-</head>
-<body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-flight" viewBox="0 0 32 32"><path d="M4 18l8-1 6-10h3l-2 10 7-1 2-3h2l-1 5 1 5h-2l-2-3-7-1 2 10h-3l-6-10-8-1z"/></symbol>
@@ -350,6 +366,7 @@ main{overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding-
   <symbol id="i-atc" viewBox="0 0 32 32"><path d="M16 14v14M12 28h8M10 10a8 8 0 0112 0M7 7a12 12 0 0118 0"/><circle cx="16" cy="13" r="2"/></symbol>
   <symbol id="i-wx" viewBox="0 0 32 32"><path d="M9 22a6 6 0 01.6-12A8 8 0 0125 12a5 5 0 01-1 10zM12 26l-1 3M17 26l-1 3M22 26l-1 3"/></symbol>
   <symbol id="i-perf" viewBox="0 0 32 32"><path d="M5 22a11 11 0 1122 0"/><path d="M16 22l6-8"/><circle cx="16" cy="22" r="2"/><path d="M5 27h22"/></symbol>
+  <symbol id="i-brief" viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"/><path d="M16 9v7l5 3"/><path d="M5 5l3 3M27 5l-3 3"/></symbol>
   <symbol id="i-notes" viewBox="0 0 32 32"><path d="M7 4h14l5 5v19H7zM21 4v5h5M11 15h10M11 20h10M11 25h6"/></symbol>
   <symbol id="i-tick" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
@@ -385,6 +402,7 @@ main{overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding-
 
   <nav class="rail" aria-label="Sections">
     <button class="nav" data-v="flight"><svg><use href="#i-flight"/></svg>Flight</button>
+    <button class="nav" data-v="brief"><svg><use href="#i-brief"/></svg>Brief<span class="badge" id="brBadge" hidden></span></button>
     <button class="nav" data-v="check"><svg><use href="#i-check"/></svg>Checklist<span class="badge" id="clBadge" hidden></span></button>
     <button class="nav" data-v="charts"><svg><use href="#i-chart"/></svg>Charts</button>
     <button class="nav" data-v="atc"><svg><use href="#i-atc"/></svg>ATC</button>
@@ -466,6 +484,91 @@ main{overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding-
     </section>
 
     <!-- CHECKLISTS -->
+    <!-- BRIEF -->
+    <section class="view" id="v-brief" hidden>
+      <div class="vhead"><h1>Quick brief</h1><p id="bSub">Filled in from your flight, T/O data and weather. Tap each block when it is briefed.</p>
+        <div class="seg" id="bPh" style="margin-left:auto"><button data-ph="dep">Departure</button><button data-ph="arr">Arrival</button></div></div>
+      <div class="card bbar">
+        <div class="bprog"><span id="bProgT">0 of 5 briefed</span><i><b id="bProgB" style="width:0"></b></i></div>
+        <span class="bstamp" id="bStamp"></span>
+        <button class="btn sm" id="bSay"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 010 6M19 6a8 8 0 010 12"/></svg>Read aloud</button>
+        <button class="btn sm ghost" id="bReset">Reset</button>
+        <button class="btn sm pri" id="bDone"><svg viewBox="0 0 24 24"><use href="#i-tick"/></svg>Brief complete</button>
+      </div>
+      <div class="card"><h2>Brief to read out <span class="r note" style="letter-spacing:0;text-transform:none" id="bScriptN"></span></h2><div class="bscript" id="bScript"></div></div>
+
+      <!-- departure -->
+      <div class="grid g2" id="bDep">
+        <div class="card bcard" data-bc="wx"><h2>Weather &amp; runway wind <span class="r"><button class="btn sm ghost" data-go="wx">Weather</button><button class="bok" data-bok="wx"><svg viewBox="0 0 24 24"><use href="#i-tick"/></svg>Briefed</button></span></h2>
+          <div class="bkv" id="bDepWx"></div><div class="note" id="bDepWxN"></div></div>
+        <div class="card bcard" data-bc="rwy"><h2>Runway &amp; performance <span class="r"><button class="btn sm ghost" data-go="flight">Edit</button><button class="bok" data-bok="rwy"><svg viewBox="0 0 24 24"><use href="#i-tick"/></svg>Briefed</button></span></h2>
+          <div class="bkv" id="bDepRwy"></div></div>
+        <div class="card bcard" data-bc="route"><h2>Clearance &amp; taxi <span class="r"><button class="btn sm ghost" data-go="charts">Charts</button><button class="bok" data-bok="route"><svg viewBox="0 0 24 24"><use href="#i-tick"/></svg>Briefed</button></span></h2>
+          <div class="fields">
+            <div class="f"><label class="lbl" for="b-sid">SID / departure</label><input id="b-sid" data-k="brief.dep.sid" maxlength="14" placeholder="LANUX 2D"></div>
+            <div class="f"><label class="lbl" for="b-ialt">Initial climb</label><input id="b-ialt" data-k="brief.dep.alt" maxlength="8" placeholder="5000"></div>
+            <div class="f"><label class="lbl" for="b-sqk">Squawk</label><input id="b-sqk" data-k="brief.dep.sqk" maxlength="4" inputmode="numeric" placeholder="2341"></div>
+            <div class="f"><label class="lbl" for="b-dfq">Departure freq</label><input id="b-dfq" data-k="brief.dep.freq" maxlength="7" inputmode="decimal" placeholder="124.350"></div>
+            <div class="f" style="grid-column:1/-1"><label class="lbl" for="b-dtx">Taxi route</label><input id="b-dtx" data-k="brief.dep.taxi" maxlength="40" placeholder="Stand 32 · A · B to holding point 31R"></div>
+          </div></div>
+        <div class="card bcard" data-bc="abn"><h2>Rejected takeoff &amp; engine failure <span class="r"><button class="bok" data-bok="abn"><svg viewBox="0 0 24 24"><use href="#i-tick"/></svg>Briefed</button></span></h2>
+          <ul class="bstd">
+            <li><b>Below 100 kt:</b> the Captain may stop for any significant failure.</li>
+            <li><b>100 kt to V1:</b> stop only for fire, sudden loss of thrust, a red warning, or anything that means the aircraft is not safe to fly.</li>
+            <li><b>Above V1:</b> continue. The Captain calls <b>STOP</b> and takes control for any reject.</li>
+            <li><b>Engine failure after V1:</b> rotate at VR, fly SRS. No action below 400 ft except gear up. ECAM at 400 ft. Level off and clean up at EO acceleration altitude.</li>
+          </ul>
+          <div class="fields">
+            <div class="f"><label class="lbl" for="b-eoa">EO accel alt</label><input id="b-eoa" data-k="brief.dep.eoalt" maxlength="6" inputmode="numeric" placeholder="1500"></div>
+            <div class="f" style="grid-column:span 2"><label class="lbl" for="b-eop">EO procedure</label><input id="b-eop" data-k="brief.dep.eop" maxlength="30" placeholder="Follow SID / straight ahead"></div>
+          </div></div>
+        <div class="card bcard" data-bc="thr" style="grid-column:1/-1"><h2>Threats &amp; how we handle them <span class="r"><button class="bok" data-bok="thr"><svg viewBox="0 0 24 24"><use href="#i-tick"/></svg>Briefed</button></span></h2>
+          <div class="bwarn" id="bDepAuto"></div>
+          <div class="lbl">Add more threats</div><div class="tchips" id="bDepThr"></div>
+          <textarea class="ta" data-k="brief.dep.mit" placeholder="Plan for those threats, e.g. Wet runway: autobrake MAX, reversers full. Busy server: listen before calling." style="min-height:80px"></textarea></div>
+      </div>
+
+      <!-- arrival -->
+      <div class="grid g2" id="bArr" hidden>
+        <div class="card bcard" data-bc="wx"><h2>Weather &amp; runway wind <span class="r"><button class="btn sm ghost" data-go="wx">Weather</button><button class="bok" data-bok="wx"><svg viewBox="0 0 24 24"><use href="#i-tick"/></svg>Briefed</button></span></h2>
+          <div class="bkv" id="bArrWx"></div><div class="note" id="bArrWxN"></div></div>
+        <div class="card bcard" data-bc="app"><h2>Arrival &amp; approach <span class="r"><button class="btn sm ghost" data-go="charts">Charts</button><button class="bok" data-bok="app"><svg viewBox="0 0 24 24"><use href="#i-tick"/></svg>Briefed</button></span></h2>
+          <div class="bkv" id="bArrApp"></div>
+          <div class="fields">
+            <div class="f"><label class="lbl" for="b-star">STAR / arrival</label><input id="b-star" data-k="brief.arr.star" maxlength="14" placeholder="LENDY 8"></div>
+            <div class="f"><label class="lbl" for="b-app">Approach</label><select id="b-app" data-k="brief.arr.app"><option>ILS</option><option>RNP</option><option>RNAV</option><option>LOC</option><option>VOR</option><option>VISUAL</option></select></div>
+            <div class="f"><label class="lbl" for="b-conf">Landing flaps</label><select id="b-conf" data-k="brief.arr.conf"><option>FULL</option><option>3</option></select></div>
+            <div class="f"><label class="lbl" for="b-tl">Transition level</label><input id="b-tl" data-k="brief.arr.tl" maxlength="5" placeholder="FL80"></div>
+          </div></div>
+        <div class="card bcard" data-bc="ga"><h2>Go-around <span class="r"><button class="bok" data-bok="ga"><svg viewBox="0 0 24 24"><use href="#i-tick"/></svg>Briefed</button></span></h2>
+          <ul class="bstd">
+            <li><b>Call:</b> "Go around, flaps". Thrust levers TOGA, rotate to SRS, retract flaps one step.</li>
+            <li><b>Positive climb:</b> gear up. NAV or HDG as the missed approach needs, then clean up at acceleration altitude.</li>
+          </ul>
+          <div class="fields">
+            <div class="f" style="grid-column:1/-1"><label class="lbl" for="b-map">Missed approach</label><input id="b-map" data-k="brief.arr.map" maxlength="40" placeholder="Climb RWY HDG to 3000, then as published"></div>
+          </div></div>
+        <div class="card bcard" data-bc="fuel"><h2>Fuel &amp; diversion <span class="r"><button class="bok" data-bok="fuel"><svg viewBox="0 0 24 24"><use href="#i-tick"/></svg>Briefed</button></span></h2>
+          <div class="fields">
+            <div class="f"><label class="lbl" for="b-fob">Fuel at landing kg</label><input id="b-fob" data-k="brief.arr.fob" maxlength="6" inputmode="numeric" placeholder="from FMS"></div>
+            <div class="f"><label class="lbl" for="b-alf">Alternate fuel kg</label><input id="b-alf" data-k="brief.arr.altf" maxlength="6" inputmode="numeric" placeholder="from OFP"></div>
+            <div class="f"><label class="lbl" for="b-frf">Final reserve kg</label><input id="b-frf" data-k="brief.arr.frf" maxlength="6" inputmode="numeric" placeholder="from OFP"></div>
+          </div>
+          <div class="bkv" id="bArrFuel"></div></div>
+        <div class="card bcard" data-bc="taxi"><h2>Landing &amp; taxi in <span class="r"><button class="btn sm ghost" data-go="charts">Charts</button><button class="bok" data-bok="taxi"><svg viewBox="0 0 24 24"><use href="#i-tick"/></svg>Briefed</button></span></h2>
+          <div class="fields">
+            <div class="f"><label class="lbl" for="b-exit">Planned exit</label><input id="b-exit" data-k="brief.arr.exit" maxlength="10" placeholder="B4"></div>
+            <div class="f"><label class="lbl" for="b-stand">Stand / gate</label><input id="b-stand" data-k="brief.arr.stand" maxlength="8" placeholder="32"></div>
+            <div class="f" style="grid-column:1/-1"><label class="lbl" for="b-atx">Expected taxi</label><input id="b-atx" data-k="brief.arr.taxi" maxlength="40" placeholder="B · A to stand"></div>
+          </div></div>
+        <div class="card bcard" data-bc="thr"><h2>Threats &amp; how we handle them <span class="r"><button class="bok" data-bok="thr"><svg viewBox="0 0 24 24"><use href="#i-tick"/></svg>Briefed</button></span></h2>
+          <div class="bwarn" id="bArrAuto"></div>
+          <div class="lbl">Add more threats</div><div class="tchips" id="bArrThr"></div>
+          <textarea class="ta" data-k="brief.arr.mit" placeholder="Plan for those threats, e.g. Gusty wind: add gust to VAPP, be ready to go around." style="min-height:80px"></textarea></div>
+      </div>
+      <div class="note">Standard Airbus calls in plain words for simulator use. Your operator's FCOM and the published charts are the authority.</div>
+    </section>
+
     <section class="view" id="v-check" hidden>
       <div class="vhead"><h1>Checklists</h1><p id="clSub"></p></div>
       <div class="cl-wrap"><div class="cl-list" id="clList"></div><div class="ecl" id="ecl"></div></div>
@@ -819,14 +922,14 @@ setInterval(tick,1000);
 /* ---------- nav ---------- */
 let curView="flight";
 function go(v){curView=v;$$(".view").forEach(s=>s.hidden=s.id!=="v-"+v);$$(".nav").forEach(n=>n.setAttribute("aria-current",n.dataset.v===v?"page":"false"));$("#main").scrollTop=0;try{localStorage.setItem("bee.view",v)}catch(e){}
-  if(v==="charts")renderCharts(); if(v==="check")renderCL(); if(v==="atc")openFlight(); if(v==="notes")openBook(); if(v==="wx")renderWx();
+  if(v==="charts")renderCharts(); if(v==="check")renderCL(); if(v==="atc")openFlight(); if(v==="notes")openBook(); if(v==="wx")renderWx(); if(v==="brief")renderBrief();
   requestAnimationFrame(()=>DocView.all.forEach(d=>d.visible()&&d.fitIfResized()))}
 $$(".nav").forEach(n=>n.onclick=()=>go(n.dataset.v));
 document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g)go(g.dataset.go)});
 
 /* ---------- bound fields ---------- */
 function bindFields(){$$("[data-k]").forEach(el=>{el.value=get(el.dataset.k)??"";el.oninput=()=>{let v=el.value;if(el.tagName==="INPUT")v=v.toUpperCase();set(el.dataset.k,v);onField(el.dataset.k)}})}
-function onField(k){if(k.startsWith("flight")){renderHeader();renderRoute();renderWeights()}}
+function onField(k){if(k.startsWith("flight")){renderHeader();renderRoute();renderWeights()}if(curView==="brief")renderBrief()}
 
 /* ---------- header + flight ---------- */
 function renderHeader(){const f=S.flight;$("#chipNo").textContent=f.no||"—";$("#chipRt").textContent=(f.dep||"····")+" → "+(f.arr||"····");$("#chipAc").textContent=AC[S.ac].name+(f.reg?" · "+f.reg:"");
@@ -959,7 +1062,7 @@ async function fetchWx(k,quiet){if(!/^[A-Z]{4}$/.test(k)){if(!quiet)toast("Enter
     const old=S.wx[k]||{};S.wx[k]={metar:tx.split("\n")[0],taf:old.taf||"",src:"live",t:Date.now()};save();if(curView==="wx")renderWx();return true}
   catch(e){if(!quiet){S.wxSel=k;save();renderWx();$("#wxStat").textContent=(IN_CLAUDE?"Live weather is blocked inside Claude. Open the Bee EFB home-screen app from GitHub Pages for live METARs, or paste one here.":"Could not reach the live weather service. Check the connection, or paste the METAR.")}return false}}
 $("#wxFetch").onclick=async()=>{const k=$("#wxIcao").value.trim().toUpperCase();S.wxSel=k;$("#wxStat").textContent="Fetching "+k+"…";if(await fetchWx(k))toast("Live METAR "+k)};
-async function refreshAllWx(){if(S.mode==="atc24")return;let ok=0;for(const [k] of wxChipsList().slice(0,3))if(await fetchWx(k,true))ok++;if(ok&&curView==="wx")renderWx()}
+async function refreshAllWx(){if(S.mode==="atc24")return;let ok=0;for(const [k] of wxChipsList().slice(0,3))if(await fetchWx(k,true))ok++;if(ok&&curView==="wx")renderWx();if(ok&&curView==="brief")renderBrief()}
 
 /* ---------- ink engine (Apple Pencil) ---------- */
 const INK={tool:"pen",color:"ink",size:2,finger:false};
@@ -1274,7 +1377,100 @@ $("#t-c").oninput=()=>$("#t-f").value=Math.round(num("#t-c")*9/5+32);$("#t-f").o
 $("#a-ft").oninput=()=>$("#a-m").value=Math.round(num("#a-ft")*0.3048);$("#a-m").oninput=()=>$("#a-ft").value=Math.round(num("#a-m")/0.3048);
 
 /* ---------- boot ---------- */
-function renderAll(){bindFields();renderHeader();renderRoute();renderWeights();renderOOO();renderCLProg();renderCL();renderPerf();calcX();calcD();calcU();calcK();renderWxChips()}
+/* ---------- quick briefing ---------- */
+const BR_DEF=()=>({ph:"dep",dep:{sid:"",alt:"",sqk:"",freq:"",taxi:"",eoalt:"",eop:"",thr:[],mit:"",ok:{},at:null},arr:{star:"",app:"ILS",conf:"FULL",tl:"",map:"",fob:"",altf:"",frf:"",exit:"",stand:"",taxi:"",thr:[],mit:"",ok:{},at:null}});
+(()=>{const d=BR_DEF(),b=S.brief||{};S.brief={ph:b.ph==="arr"?"arr":"dep",dep:Object.assign(d.dep,b.dep),arr:Object.assign(d.arr,b.arr)}})();
+const BR_CARDS={dep:["wx","rwy","route","abn","thr"],arr:["wx","app","ga","fuel","taxi","thr"]};
+const BR_THREATS=["Gusty wind","Crosswind","Tailwind","Low visibility","Icing","Wet runway","Thunderstorms","Terrain","Busy traffic","Night","Unfamiliar airport","Heavy weight","Short runway","Complex SID / STAR","Runway change","Birds","Fatigue","Frequency congestion"];
+const gapS=t=>`<span class="gap">${t}</span>`;
+function rwyComp(id,m){if(!m||m.wspd==null||!/^\d{2}/.test(id||""))return null;const h=+id.slice(0,2)*10;
+  if(m.vrb)return{h:0,x:m.wspd,gx:m.gust||m.wspd,side:""};const c=comps(h,m.wdir,m.wspd),g=comps(h,m.wdir,m.gust||m.wspd);
+  return{h:c.h,x:Math.abs(c.x),gx:Math.abs(g.x),side:c.x>0?"R":c.x<0?"L":""}}
+function windTxt(m){return m.wspd==null?"—":m.vrb?`VRB ${m.wspd} kt`:`${String(m.wdir).padStart(3,"0")}° / ${m.wspd}${m.gust?"G"+m.gust:""} kt`}
+function visTxt(m){return m.cavok?"CAVOK":m.vis==null?"—":m.visSM!=null?m.visSM+" SM":m.vis>=9999?"10 km+":m.vis>=5000?(m.vis/1000)+" km":m.vis+" m"}
+function tow(){const z=+S.flight.zfw||0,fu=+S.flight.fuel||0;return z&&fu?z+fu-(S.ac==="A359"?800:300):0}
+/* threats worked out from the data you already have */
+function autoThreats(ph){const f=S.flight,p=S.perf,k=ph==="dep"?f.dep:f.arr,rw=ph==="dep"?p.torwy:p.ldgrwy,m=getWx(k).m,out=[],lim=AC[S.ac].xw;
+  if(m){const c=rwyComp(rw,m);
+    if(c){if(c.gx>lim)out.push([1,"Crosswind",`${c.gx} kt on RWY ${rw} is over the ${AC[S.ac].name} limit of ${lim} kt. Plan another runway.`]);
+      else if(c.gx>=15)out.push([0,"Crosswind",`${c.x}${m.gust?"/"+c.gx:""} kt ${c.side==="R"?"from the right":c.side==="L"?"from the left":""} on RWY ${rw}.`]);
+      if(c.h<0)out.push([-c.h>15?1:0,"Tailwind",`${-c.h} kt on RWY ${rw}${-c.h>15?", over the 15 kt limit":""}.`])}
+    if(m.gust)out.push([0,"Gusty wind",`Gusts to ${m.gust} kt${ph==="arr"?". Add gust increment to VAPP.":"."}`]);
+    if(m.cat==="LIFR"||m.cat==="IFR"||(m.vis!=null&&m.vis<1500))out.push([m.cat==="LIFR"?1:0,"Low visibility",`${m.cat}: visibility ${visTxt(m)}${m.ceil!=null?", ceiling "+m.ceil+" ft":""}.`]);
+    const wet=m.wx.some(w=>/RA|SN|DZ|SG|PL|GR|GS/.test(w)),moist=wet||m.wx.some(w=>/FG|BR/.test(w))||(m.vis!=null&&m.vis<1600);
+    if(m.temp!=null&&m.temp<=10&&moist)out.push([0,"Icing",`OAT ${m.temp}° with visible moisture. Engine anti-ice on${ph==="dep"?", check for de-icing":""}.`]);
+    if(wet){const ww=m.wx.map(wxWords).join(", ");out.push([0,"Wet runway",`${ww.charAt(0).toUpperCase()+ww.slice(1)} reported. Expect reduced braking.`])}
+    if(m.wx.some(w=>/TS/.test(w))||m.clouds.some(c=>c.t==="CB"))out.push([1,"Thunderstorms","TS or CB reported. Check radar, windshear plan, consider delaying."]);
+    if(m.temp!=null&&m.dew!=null&&m.temp-m.dew<=2&&!m.wx.some(w=>/FG/.test(w)))out.push([0,"Low visibility",`Temp/dew spread ${m.temp-m.dew}°: fog may form.`])}
+  if(ph==="dep"){const t=tow();if(t&&t>MTOW[S.ac])out.push([1,"Heavy weight",`TOW ${t.toLocaleString()} kg is over MTOW.`]);else if(t&&t>MTOW[S.ac]*0.97)out.push([0,"Heavy weight",`TOW ${t.toLocaleString()} kg is close to MTOW.`])}
+  if(ph==="arr"&&p.ldgrwy&&f.arr&&getWx(f.arr).m){const r=windRows(apt(f.arr),getWx(f.arr).m).best;if(r&&r.id!==p.ldgrwy&&r.h>=0){const c=rwyComp(p.ldgrwy,getWx(f.arr).m);if(c&&c.h<0)out.push([0,"Runway change",`Wind favours RWY ${r.id}. Expect a runway change.`])}}
+  return out}
+function wxTiles(k,rw){const w=getWx(k),m=w.m;if(!m)return"";const c=rwyComp(rw,m),lim=AC[S.ac].xw;
+  return[["Wind",windTxt(m),m.wvar?"Varying "+m.wvar:""],["Visibility",visTxt(m),m.wx.length?m.wx.map(wxWords).join(", "):"No weather",m.vis!=null&&m.vis<1500?"warn":""],
+    ["Cloud",m.cavok?"CAVOK":m.ceil!=null?"CIG "+m.ceil:m.clouds.length?m.clouds[0].c+" "+m.clouds[0].h:"NSC",m.clouds.map(c=>c.c+c.h/100+c.t).join(" ")],
+    ["QNH",m.qnh?m.qnh:"—",m.inhg?m.inhg+" inHg":""],["Temp / dew",m.temp!=null?`${m.temp}° / ${m.dew??"—"}°`:"—",""],
+    ["Category",m.cat,"",m.cat==="VFR"?"good":m.cat==="MVFR"?"":"warn"],
+    c?["RWY "+rw+" head",c.h>=0?c.h+" kt":"TAIL "+-c.h,"",c.h<-15?"bad":c.h<0?"warn":"good"]:null,
+    c?["RWY "+rw+" cross",c.x+(m.gust?"/"+c.gx:"")+" kt "+c.side,"Limit "+lim+" kt",c.gx>lim?"bad":c.gx>=15?"warn":""]:null]
+    .filter(Boolean).map(([l,v,s,cl])=>`<div class="${cl||""}"><span class="lbl">${l}</span><b>${esc(v)}</b>${s?`<small>${esc(s)}</small>`:""}</div>`).join("")}
+function wxNote(k,rw){const w=getWx(k),best=w.m?windRows(apt(k),w.m).best:null;
+  if(!k)return"Set the airport on the Flight page.";
+  if(!w.m)return S.mode==="atc24"?`No weather for ${k}. In ATC24, copy the ATIS from the game, paste it on the Weather page and decode it.`:`No weather for ${k} yet. Open Weather and tap Get live weather.`;
+  return`${w.src==="live"?"Live":"Pasted"} report, received ${ageTxt(w.t)}.`+(best&&rw&&best.id!==rw?` Most headwind: RWY ${best.id}.`:"")}
+function briefLines(ph){const f=S.flight,p=S.perf,b=S.brief[ph],v=x=>x?esc(x):gapS("___");
+  const A=apt(ph==="dep"?f.dep:f.arr),apn=A?A.c:(ph==="dep"?f.dep:f.arr)||"___";
+  const thr=[...new Set([...autoThreats(ph).map(t=>t[1]),...b.thr])];
+  if(ph==="dep"){const m=getWx(f.dep).m,c=m?rwyComp(p.torwy,m):null;
+    return[["Takeoff",`${esc(f.no||"Flight")}, ${esc(AC[S.ac].name)}, takeoff from runway ${v(p.torwy)} at ${esc(apn)}. CONF ${v(p.flaps)}, ${v(p.thr)}, trim ${v(p.trim)}. V1 ${v(p.v1)}, VR ${v(p.vr)}, V2 ${v(p.v2)}.`],
+      ["Weather",m?`Wind ${windTxt(m)}${c?`, ${c.h>=0?c.h+" kt headwind":-c.h+" kt TAILWIND"}, ${c.x} kt crosswind${c.side==="L"?" from the left":c.side==="R"?" from the right":""}`:""}. Visibility ${visTxt(m)}. QNH ${m.qnh||"___"}.`:gapS("No weather loaded.")],
+      ["Departure",`Taxi ${v(b.taxi)}. Departure ${v(b.sid)}, climb ${v(b.alt)}, squawk ${v(b.sqk)}, departure frequency ${v(b.freq)}.`],
+      ["Rejects",`Below 100 knots, stop for any significant failure. Between 100 knots and V1, stop only for fire, loss of thrust, a red warning or if unsafe to fly. The Captain calls STOP. Above V1 we continue.`],
+      ["Engine failure",`After V1: rotate at VR, fly SRS, no action below 400 feet except gear up. ECAM at 400 feet. Engine-out acceleration altitude ${v(b.eoalt)}. Procedure: ${v(b.eop||"")}.`],
+      ["Threats",thr.length?esc(thr.join(", "))+"."+(b.mit?" "+esc(b.mit):""):"No particular threats identified."]]}
+  const m=getWx(f.arr).m,c=m?rwyComp(p.ldgrwy,m):null,q=m?.qnh||p.qnh;
+  return[["Approach",`${v(b.app)} approach runway ${v(p.ldgrwy)} at ${esc(apn)}, via ${v(b.star)}. Transition level ${v(b.tl)}.`],
+    ["Weather",m?`Wind ${windTxt(m)}${c?`, ${c.h>=0?c.h+" kt headwind":-c.h+" kt TAILWIND"}, ${c.x} kt crosswind${c.side==="L"?" from the left":c.side==="R"?" from the right":""}`:""}. Visibility ${visTxt(m)}${m.ceil!=null?", ceiling "+m.ceil+" ft":""}. QNH ${q||"___"}.`:gapS("No weather loaded.")],
+    ["Landing",`Landing CONF ${v(b.conf)}, VAPP ${v(p.vapp)}, minimum ${v(p.mins)}, autobrake ${v(p.ab)}.`],
+    ["Go-around",`"Go around, flaps", TOGA, positive climb gear up. Missed approach: ${v(b.map)}.`],
+    ["Fuel",`Expected fuel at landing ${b.fob?(+b.fob).toLocaleString()+" kg":gapS("___")}. Alternate ${v(f.alt)}${b.altf&&b.frf?`, minimum diversion fuel ${(+b.altf+ +b.frf).toLocaleString()} kg`:""}.`],
+    ["Taxi in",`Planned exit ${v(b.exit)}, stand ${v(b.stand)}, taxi ${v(b.taxi)}.`],
+    ["Threats",thr.length?esc(thr.join(", "))+"."+(b.mit?" "+esc(b.mit):""):"No particular threats identified."]]}
+function renderBrief(){const ph=S.brief.ph,b=S.brief[ph],f=S.flight,p=S.perf,D=ph==="dep";
+  $$("#bPh button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.ph===ph));$("#bDep").hidden=!D;$("#bArr").hidden=D;
+  const box=D?$("#bDep"):$("#bArr"),cards=BR_CARDS[ph],n=cards.filter(c=>b.ok[c]).length;
+  box.querySelectorAll("[data-bok]").forEach(x=>{const on=!!b.ok[x.dataset.bok];x.setAttribute("aria-pressed",on);x.closest(".bcard").classList.toggle("ok",on)});
+  $("#bProgT").textContent=`${D?"Departure":"Arrival"} · ${n} of ${cards.length} briefed`;$("#bProgB").style.width=n/cards.length*100+"%";
+  $("#bStamp").textContent=b.at?"Briefed "+utcHM(new Date(b.at))+"Z":"";$("#bDone").disabled=false;
+  $("#bSub").textContent=`${f.no||"Flight"} · ${D?f.dep||"····":f.arr||"····"} · ${S.mode==="atc24"?"ATC24 (PTFS)":"MSFS 2024"}. Filled in from your flight, T/O data and weather. Tap each block when it is briefed.`;
+  $("#bScript").innerHTML=briefLines(ph).map(([h,t])=>`<p><b>${h}</b>${t}</p>`).join("");
+  $("#bScriptN").textContent=$("#bScript").querySelector(".gap")?"Amber blanks still to fill":"Ready to read";
+  if(D){$("#bDepWx").innerHTML=wxTiles(f.dep,p.torwy);$("#bDepWxN").textContent=wxNote(f.dep,p.torwy);
+    const t=tow();$("#bDepRwy").innerHTML=[["Runway",p.torwy||"—"],["Flaps","CONF "+(p.flaps||"—")],["Thrust",p.thr||"—"],["Trim",p.trim||"—"],["V1",p.v1||"—"],["VR",p.vr||"—"],["V2",p.v2||"—"],["TOW",t?t.toLocaleString():"—",t?"MTOW "+MTOW[S.ac].toLocaleString():"",t>MTOW[S.ac]?"bad":""]]
+      .map(([l,v,s,cl])=>`<div class="${cl||""}"><span class="lbl">${l}</span><b>${esc(v)}</b>${s?`<small>${s}</small>`:""}</div>`).join("")}
+  else{$("#bArrWx").innerHTML=wxTiles(f.arr,p.ldgrwy);$("#bArrWxN").textContent=wxNote(f.arr,p.ldgrwy)+(f.alt?` Alternate ${f.alt}: ${getWx(f.alt).m?getWx(f.alt).m.cat:"no weather"}.`:"");
+    $("#bArrApp").innerHTML=[["Runway",p.ldgrwy||"—"],["VAPP",p.vapp||"—"],["Minimum",p.mins||"—"],["Autobrake",p.ab||"—"],["QNH",getWx(f.arr).m?.qnh||p.qnh||"—"]]
+      .map(([l,v])=>`<div><span class="lbl">${l}</span><b>${esc(v)}</b></div>`).join("");
+    const fob=+b.fob||0,md=(+b.altf||0)+(+b.frf||0),ex=fob&&md?fob-md:null;
+    $("#bArrFuel").innerHTML=[["Alternate",f.alt||"—"],["Min diversion",md?md.toLocaleString()+" kg":"—","Alternate + final reserve"],["Extra",ex==null?"—":ex.toLocaleString()+" kg",ex==null?"":Math.round(ex/(S.ac==="A359"?100:45))+" min holding (approx.)",ex==null?"":ex<0?"bad":ex<1000?"warn":"good"]]
+      .map(([l,v,s,cl])=>`<div class="${cl||""}"><span class="lbl">${l}</span><b>${esc(v)}</b>${s?`<small>${s}</small>`:""}</div>`).join("")}
+  const at=autoThreats(ph);
+  $(D?"#bDepAuto":"#bArrAuto").innerHTML=at.length?at.map(([bad,t,w])=>`<div class="${bad?"bad":""}"><b>${t}</b><span>${esc(w)}</span></div>`).join(""):`<div class="none"><b>Clear</b><span>Nothing flagged from weather, runway wind or weight. Add your own below.</span></div>`;
+  $(D?"#bDepThr":"#bArrThr").innerHTML=BR_THREATS.map(t=>`<button class="tchip" data-thr="${esc(t)}" aria-pressed="${b.thr.includes(t)}">${esc(t)}</button>`).join("");
+  renderBrBadge()}
+function renderBrBadge(){const bd=$("#brBadge");if(!bd)return;const ph=S.brief.ph,left=BR_CARDS[ph].filter(c=>!S.brief[ph].ok[c]).length;bd.hidden=!!S.brief[ph].at||!left;bd.textContent=left}
+$("#bPh").onclick=e=>{const x=e.target.closest("[data-ph]");if(!x)return;S.brief.ph=x.dataset.ph;save();renderBrief()};
+$("#v-brief").addEventListener("click",e=>{const ph=S.brief.ph,b=S.brief[ph];
+  const k=e.target.closest("[data-bok]");if(k){b.ok[k.dataset.bok]=!b.ok[k.dataset.bok];save();renderBrief();return}
+  const t=e.target.closest("[data-thr]");if(t){const v=t.dataset.thr;b.thr=b.thr.includes(v)?b.thr.filter(x=>x!==v):[...b.thr,v];save();renderBrief()}});
+$("#bDone").onclick=()=>{const ph=S.brief.ph,b=S.brief[ph];BR_CARDS[ph].forEach(c=>b.ok[c]=true);b.at=Date.now();
+  const id=ph==="dep"?"tob":"apb",c=withEdits(BRIEF).find(x=>x.id===id);if(c){S.cl[clKey(id)]=c.i.map(()=>true);renderCLProg()}
+  save();renderBrief();toast((ph==="dep"?"Takeoff":"Approach")+" brief complete "+utcHM(new Date())+"Z")};
+let brArm=0;$("#bReset").onclick=e=>{if(Date.now()-brArm<3000){const ph=S.brief.ph;S.brief[ph].ok={};S.brief[ph].at=null;S.brief[ph].thr=[];save();renderBrief();e.currentTarget.textContent="Reset";brArm=0}else{brArm=Date.now();e.currentTarget.textContent="Tap again"}};
+$("#bSay").onclick=e=>{const ss=window.speechSynthesis;if(!ss){toast("Speech is not available on this device");return}
+  if(ss.speaking){ss.cancel();return}
+  const txt=briefLines(S.brief.ph).map(([h,t])=>t.replace(/<[^>]+>/g,"").replace(/___/g,"not set")).join(" ").replace(/&amp;/g,"and").replace(/&[a-z]+;/g,"").replace(/\bkt\b/g,"knots").replace(/\bRWY\b/g,"runway").replace(/(\d)\/(\d)/g,"$1 gusting $2");
+  const u=new SpeechSynthesisUtterance(txt);u.lang="en-GB";u.rate=1.02;ss.speak(u)};
+function renderAll(){bindFields();renderHeader();renderRoute();renderWeights();renderOOO();renderCLProg();renderCL();renderPerf();calcX();calcD();calcU();calcK();renderWxChips();renderBrBadge()}
 window.addEventListener("resize",()=>{clearTimeout(window.rz);window.rz=setTimeout(()=>{if(curView==="charts")drawOSM();DocView.all.forEach(d=>d.visible()&&d.fitIfResized())},200)});
 /* ---------- crew sign-in and simulator choice (asked every time the app opens) ---------- */
 const CREW_NAME="kiss balazs",CREW_CODE_SHA256="18dd1bd6e17cc4e78e38e151babd7a3a1be2a914d0ca315b33485305af9dc8e3";
@@ -1301,5 +1497,3 @@ $("#gate").hidden=false;setTimeout(()=>($("#gName").value?$("#gCode"):$("#gName"
 /* offline support when hosted as its own website */
 if("serviceWorker" in navigator&&/^https:$/.test(location.protocol)&&!/claude\.ai|claudeusercontent/.test(location.hostname))navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
-</body>
-</html>
