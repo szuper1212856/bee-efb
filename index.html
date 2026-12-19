@@ -1505,8 +1505,8 @@ $("#gMode").onclick=e=>{const b=e.target.closest("[data-sim]");if(!b)return;setM
 $("#btnMode").onclick=()=>{$("#gForm").hidden=true;$("#gMode").hidden=false;$("#gHello").textContent="Change simulator";$("#gate").hidden=false};
 
 applyTheme();renderAll();tick();chrShow();restoreRecent();
-S.crew=S.crew||"Kiss Balázs";$("#gForm").hidden=true;$("#gMode").hidden=false;$("#gHello").textContent="Welcome, Captain "+S.crew;$("#gate").hidden=false;
-  /* offline support when hosted as its own website */
+S.crew=S.crew||"Kiss Bal\u00e1zs";$("#gForm").hidden=true;$("#gHello").textContent="Welcome, Captain "+S.crew;$("#gMode").hidden=false;$("#gate").hidden=false;
+/* offline support when hosted as its own website */
 if("serviceWorker" in navigator&&/^https:$/.test(location.protocol)&&!/claude\.ai|claudeusercontent/.test(location.hostname))navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
